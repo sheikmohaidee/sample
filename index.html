@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D'Amore Raz</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&family=Poppins:wght@400;600&display=swap');
+
+        :root {
+            --primary-black: #0b0b0b;
+            --primary-gold: #d4af37;
+            --primary-white: #ffffff;
+            --accent-gray: #333333;
+            --font-heading: 'Cormorant Garamond', serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--primary-black);
+            color: var(--primary-white);
+            font-family: var(--font-body);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            color: var(--primary-gold);
+        }
+
+        section {
+            padding: 100px 5%;
+            overflow: hidden; /* Hide overflow to prevent scrollbars during animations */
+        }
+
+        .section-animated {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+
+        .section-animated.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a {
+            color: var(--primary-white);
+            text-decoration: none;
+        }
+
+        .button {
+            display: inline-block;
+            background-color: transparent;
+            color: var(--primary-gold);
+            border: 1px solid var(--primary-gold);
+            padding: 12px 30px;
+            font-family: var(--font-body);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: background-color 0.4s, color 0.4s;
+            text-align: center;
+        }
+
+        .button:hover {
+            background-color: var(--primary-gold);
+            color: var(--primary-black);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Header and Navbar */
+        .main-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: background-color 0.4s ease, backdrop-filter 0.4s ease;
+        }
+
+        .main-header.scrolled {
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 0;
+        }
+
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .navbar-logo {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            color: var(--primary-gold);
+            font-weight: 700;
+        }
+
+        .navbar-nav {
+            display: flex;
+            list-style: none;
+        }
+
+        .navbar-nav li {
+            margin: 0 20px;
+        }
+
+        .navbar-nav a {
+            position: relative;
+            padding-bottom: 5px;
+            font-family: var(--font-body);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .navbar-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--primary-gold);
+            transition: width 0.4s ease;
+        }
+
+        .navbar-nav a:hover {
+            color: var(--primary-gold);
+        }
+
+        .navbar-nav a:hover::after {
+            width: 100%;
+        }
+
+        .navbar-cart {
+            position: relative;
+        }
+
+        .navbar-cart svg {
+            color: var(--primary-white);
+            transition: color .3s;
+        }
+
+        .navbar-cart a:hover svg {
+            color: var(--primary-gold);
+        }
+
+        .cart-counter {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--primary-gold);
+            color: var(--primary-black);
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Hero Section */
+        #hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 5%;
+            color: var(--primary-white);
+            overflow: hidden;
+        }
+
+        .hero-bg-slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 400%; /* 4 images */
+            height: 100%;
+            background-image: url('https://source.unsplash.com/1600x900/?perfume,dark'), url('https://source.unsplash.com/1600x900/?fragrance,bottle'), url('https://source.unsplash.com/1600x900/?luxury,product'), url('https://source.unsplash.com/1600x900/?beauty,elegant');
+            background-size: 25% 100%;
+            animation: slide 24s linear infinite;
+        }
+
+        #hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            margin-bottom: 20px;
+            color: var(--primary-white);
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        @keyframes slide {
+            0% { transform: translateX(0); }
+            10% { transform: translateX(0); }
+            25% { transform: translateX(-25%); }
+            35% { transform: translateX(-25%); }
+            50% { transform: translateX(-50%); }
+            60% { transform: translateX(-50%); }
+            75% { transform: translateX(-75%); }
+            85% { transform: translateX(-75%); }
+            100% { transform: translateX(0); } /* Loop back smoothly */
+        }
+
+        /* About Section */
+        #about {
+            background-color: var(--primary-black);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+
+        .about-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .about-content h2::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 50%;
+            height: 2px;
+            background-color: var(--primary-gold);
+        }
+
+        .about-content p {
+            margin-bottom: 30px;
+            color: var(--primary-white);
+        }
+
+        /* Products Section */
+        #products {
+            background-color: #111;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 60px;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-gold), transparent);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--primary-black);
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+            transition: box-shadow 0.4s ease;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.1);
+        }
+
+        .product-image {
+            overflow: hidden;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: auto;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .product-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 25px;
+        }
+
+        .product-info h3 {
+            font-size: 1.5rem;
+            color: var(--primary-white);
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 1.2rem;
+            color: var(--primary-gold);
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .add-to-cart-btn {
+            transform: translateY(150%);
+            opacity: 0;
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.5s;
+        }
+
+        .product-card:hover .add-to-cart-btn {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Testimonials Section */
+        #testimonials {
+            background-color: var(--primary-black);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            text-align: center;
+        }
+
+        .quote {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            line-height: 1.4;
+            margin-bottom: 20px;
+            color: var(--primary-white);
+        }
+
+        .author {
+            font-family: var(--font-body);
+            font-weight: 600;
+            color: var(--primary-gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* CTA Section */
+        #cta {
+            background-color: var(--primary-black);
+            text-align: center;
+        }
+
+        #cta h2 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+        }
+
+        /* Newsletter Section */
+        #newsletter {
+            background-color: #111;
+            text-align: center;
+        }
+
+        #newsletter .container {
+            max-width: 600px;
+        }
+
+        #newsletter p {
+            margin-bottom: 30px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .newsletter-form input {
+            flex-grow: 1;
+            padding: 15px;
+            background-color: var(--primary-black);
+            border: 1px solid var(--accent-gray);
+            border-radius: 50px;
+            color: var(--primary-white);
+            font-family: var(--font-body);
+            transition: border-color 0.4s, box-shadow 0.4s;
+        }
+
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: var(--primary-gold);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .newsletter-form .button {
+            border-radius: 50px;
+        }
+
+        /* Footer */
+        .main-footer-container {
+            background-color: var(--primary-black);
+            padding: 60px 0 30px;
+            border-top: 1px solid var(--accent-gray);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.8rem;
+            color: var(--primary-gold);
+        }
+
+        .footer-column h4 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li a {
+            display: block;
+            margin-bottom: 10px;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--primary-gold);
+            transform: translateX(5px);
+        }
+
+        .social-icons a {
+            display: inline-block;
+            margin-right: 15px;
+        }
+
+        .social-icons svg {
+            color: var(--primary-white);
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .social-icons a:hover svg {
+            color: var(--primary-gold);
+            transform: scale(1.2);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--accent-gray);
+            color: #aaa;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar .container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .navbar-nav {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .navbar-nav li {
+                margin: 5px 10px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                margin-bottom: 30px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+
+            .footer-grid {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="container">
+                <a href="#hero" class="navbar-logo">D'Amore Raz</a>
+                <ul class="navbar-nav">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#products">Shop</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="navbar-cart">
+                    <a href="#cart">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-shopping-bag"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                        <span class="cart-counter">0</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero">
+            <div class="hero-bg-slider">
+                <!-- Background images will be added via CSS -->
+            </div>
+            <div class="hero-content">
+                <div class="container">
+                    <h1>Experience the Art of Perfumery</h1>
+                    <p>Discover our exclusive collection of fragrances, crafted with the finest ingredients.</p>
+                    <a href="#products" class="button">Shop Now</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section-animated">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-image">
+                        <img src="https://source.unsplash.com/800x1000/?perfume,bottle" alt="D'Amore Raz perfume bottle" loading="lazy">
+                    </div>
+                    <div class="about-content">
+                        <h2>Handcrafted with Passion</h2>
+                        <p>D'Amore Raz was founded on the belief that fragrance is an art form. Each of our perfumes is meticulously blended by master perfumers using only the rarest and most exquisite ingredients sourced from around the globe. We invite you to explore a world of olfactory elegance and find the scent that tells your story.</p>
+                        <a href="#products" class="button">Discover More</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="products" class="section-animated">
+            <div class="container">
+                <h2 class="section-title">Our Best Sellers</h2>
+                <div class="product-grid">
+                    <!-- Product 1 -->
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://source.unsplash.com/800x800/?perfume,product,1" alt="Perfume Bottle 1" loading="lazy">
+                        </div>
+                        <div class="product-info">
+                            <h3>Noir Absolu</h3>
+                            <p class="price">$180</p>
+                            <button class="button add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                    <!-- Product 2 -->
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://source.unsplash.com/800x800/?perfume,product,2" alt="Perfume Bottle 2" loading="lazy">
+                        </div>
+                        <div class="product-info">
+                            <h3>Orchid Soleil</h3>
+                            <p class="price">$220</p>
+                            <button class="button add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                    <!-- Product 3 -->
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://source.unsplash.com/800x800/?perfume,product,3" alt="Perfume Bottle 3" loading="lazy">
+                        </div>
+                        <div class="product-info">
+                            <h3>Golden Dust</h3>
+                            <p class="price">$195</p>
+                            <button class="button add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials" class="section-animated">
+            <div class="container">
+                <h2 class="section-title">What Our Clients Say</h2>
+                <div class="testimonial-grid">
+                    <div class="testimonial-card">
+                        <p class="quote">"Absolutely intoxicating. The scent lingers beautifully throughout the day. I've never received so many compliments."</p>
+                        <p class="author">- Alexandra Chen</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="quote">"A masterpiece of perfumery. The perfect balance of strength and subtlety. This is my new signature scent."</p>
+                        <p class="author">- Benjamin Carter</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="quote">"Pure luxury in a bottle. From the packaging to the fragrance itself, every detail is exquisite."</p>
+                        <p class="author">- Sophia Rodriguez</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="cta" class="section-animated">
+            <div class="container">
+                <h2>Find Your Signature Scent</h2>
+                <a href="#products" class="button">Shop The Collection</a>
+            </div>
+        </section>
+
+        <section id="newsletter" class="section-animated">
+            <div class="container">
+                <h2 class="section-title">Join The Inner Circle</h2>
+                <p>Receive exclusive offers, new release announcements, and bespoke recommendations.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit" class="button">Subscribe</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer-container">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>D'Amore Raz</h3>
+                    <p>Experience the art of perfumery.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#products">Shop</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Follow Us</h4>
+                    <div class="social-icons">
+                        <a href="#"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+                        <a href="#"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg></a>
+                        <a href="#"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 D'Amore Raz. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navbar scroll effect
+            const header = document.querySelector('.main-header');
+            const heroContent = document.querySelector('.hero-content');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+
+                // Parallax effect
+                const scrollPosition = window.pageYOffset;
+                heroContent.style.transform = `translate3d(0, ${scrollPosition * 0.3}px, 0)`;
+            });
+
+            // Add to Cart Animation
+            const cartButtons = document.querySelectorAll('.add-to-cart-btn');
+            const cartCounter = document.querySelector('.cart-counter');
+            let cartCount = 0;
+
+            cartButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    button.textContent = 'Added ✓';
+                    button.style.backgroundColor = 'var(--primary-gold)';
+                    button.style.color = 'var(--primary-black)';
+
+                    cartCount++;
+                    cartCounter.textContent = cartCount;
+
+                    setTimeout(() => {
+                        button.textContent = 'Add to Cart';
+                        button.style.backgroundColor = 'transparent';
+                        button.style.color = 'var(--primary-gold)';
+                    }, 2000);
+                });
+            });
+
+            // Scroll animations
+            const sections = document.querySelectorAll('.section-animated');
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
